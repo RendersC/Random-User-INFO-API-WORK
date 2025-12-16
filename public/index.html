@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>API Assignment</title>
+  <style>
+    body { font-family: Arial; background:#f4f4f4; padding:20px }
+    .card { background:#fff; padding:15px; margin:10px 0; border-radius:8px }
+    img { max-width:150px }
+  </style>
+</head>
+<body>
+
+<button onclick="loadUser()">Get Random User</button>
+<div id="content"></div>
+
+<script>
+async function loadUser() {
+  const res = await fetch('/api/user')
+  const data = await res.json()
+
+  document.getElementById('content').innerHTML = `
+    <div class="card">
+      <img src="${data.user.picture}">
+      <p><b>${data.user.firstName} ${data.user.lastName}</b></p>
+      <p>${data.user.gender}, ${data.user.age}</p>
+      <p>${data.user.address}, ${data.user.city}, ${data.user.country}</p>
+    </div>
+
+    <div class="card">
+      <img src="${data.country.flag}">
+      <p>Capital: ${data.country.capital}</p>
+      <p>Languages: ${data.country.languages}</p>
+      <p>Currency: ${data.country.currency}</p>
+      <p>1 ${data.country.currency} = ${data.exchange.usd} USD</p>
+      <p>1 ${data.country.currency} = ${data.exchange.kzt} KZT</p>
+    </div>
+
+    ${data.news.map(n => `
+      <div class="card">
+        <h4>${n.title}</h4>
+        ${n.image ? `<img src="${n.image}">` : ''}
+        <p>${n.description || ''}</p>
+        <a href="${n.url}" target="_blank">Read more</a>
+      </div>
+    `).join('')}
+  `
+}
+</script>
+
+</body>
+</html>
